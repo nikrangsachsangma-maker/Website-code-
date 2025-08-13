@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Earning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Register Section -->
+        <div id="registerSection" class="section">
+            <h1>Register</h1>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number:</label>
+                    <input type="tel" id="mobile" placeholder="Enter 10-digit mobile" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit">Register</button>
+                <p>Already registered? <a href="#" id="showLogin">Log In</a></p>
+            </form>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="section hidden">
+            <h1>Log In</h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginMobile">Mobile Number:</label>
+                    <input type="tel" id="loginMobile" placeholder="Enter 10-digit mobile" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit">Log In</button>
+                <p>Need an account? <a href="#" id="showRegister">Register</a></p>
+            </form>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="section hidden">
+            <h1>Investment Dashboard</h1>
+            <p>Welcome, <span id="currentUser"></span>! <a href="#" id="logout">Log Out</a></p>
+            <div class="summary">
+                <p>Total Invested: $<span id="totalInvested">0.00</span></p>
+                <p>Estimated Earnings: $<span id="totalEarnings">0.00</span></p>
+                <p>Available Balance: $<span id="availableBalance">0.00</span></p>
+            </div>
+            <h2>Bank Account</h2>
+            <div id="bankInfo" class="bank-info"></div>
+            <form id="bankForm" class="hidden">
+                <div class="form-group">
+                    <label for="bankName">Bank Name:</label>
+                    <input type="text" id="bankName" placeholder="Enter bank name" required>
+                </div>
+                <div class="form-group">
+                    <label for="accountNumber">Account Number:</label>
+                    <input type="text" id="accountNumber" placeholder="Enter account number" pattern="[0-9]+" required>
+                </div>
+                <button type="submit">Add Bank Account</button>
+            </form>
+            <button id="addBankBtn">Add/Update Bank Account</button>
+            <h2>Add Investment</h2>
+            <form id="investmentForm">
+                <div class="form-group">
+                    <label for="investmentAmount">Investment Amount ($):</label>
+                    <input type="number" id="investmentAmount" placeholder="Enter amount" step="0.01" required>
+                </div>
+                <button type="submit">Invest</button>
+            </form>
+            <h2>Request Withdrawal</h2>
+            <form id="withdrawalForm">
+                <div class="form-group">
+                    <label for="withdrawalAmount">Withdrawal Amount ($):</label>
+                    <input type="number" id="withdrawalAmount" placeholder="Enter amount" step="0.01" required>
+                </div>
+                <button type="submit">Withdraw</button>
+            </form>
+            <h2>Transaction History</h2>
+            <table id="investmentTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount ($)</th>
+                        <th>Type</th>
+                        <th>Bank</th>
+                    </tr>
+                </thead>
+                <tbody id="investmentList"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
